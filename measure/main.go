@@ -46,27 +46,6 @@ func withSound(ctx context.Context, id string) error {
 	return begins(stream, err)
 }
 
-// The easiest there is: any file at all, silent ones included.
-func anyFile(ctx context.Context, id string) error {
-	client := kkdai.Client{}
-	video, err := client.GetVideoContext(ctx, id)
-	if err != nil {
-		return err
-	}
-	err = errors.New("no format")
-	for i := range video.Formats {
-		if i == 4 {
-			break
-		}
-		var stream io.ReadCloser
-		stream, _, err = client.GetStreamContext(ctx, video, &video.Formats[i])
-		if err = begins(stream, err); err == nil {
-			return nil
-		}
-	}
-	return err
-}
-
 func ours(ctx context.Context, id string) error {
 	client := youtube.Client{}
 	video := &youtube.Video{ID: id}
@@ -89,7 +68,6 @@ func main() {
 		once int
 	}{
 		{"kkdai/youtube " + version + ", a file with sound", withSound, 1}, // one after another, as gently as can be
-		{"kkdai/youtube " + version + ", any file", anyFile, 1},
 	}
 	if os.Getenv("SUPRSONIC_API_KEY") != "" {
 		rows = append(rows, struct {
