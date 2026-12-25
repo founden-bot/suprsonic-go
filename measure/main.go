@@ -109,7 +109,11 @@ func main() {
 			go func() {
 				defer all.Done()
 				defer func() { <-places }()
-				ctx, stop := context.WithTimeout(context.Background(), 3*time.Minute)
+				limit := time.Minute
+				if row.once > 1 {
+					limit = 3 * time.Minute // asked for all at once
+				}
+				ctx, stop := context.WithTimeout(context.Background(), limit)
 				defer stop()
 				err := row.get(ctx, id)
 				lock.Lock()
