@@ -9,7 +9,7 @@ Go code that got YouTube videos for years now stops with one of these:
 ```
 unexpected status code: 403
 youtube requires a sign-in to confirm you're not a bot
-can't bypass age restriction: login required
+youtube rate limited the requests
 ```
 
 Change one import, and the rest of your code stays as it is:
@@ -50,6 +50,18 @@ export SUPRSONIC_API_KEY=omk_...
 A key comes with 25 free credits, enough for 8 videos, and needs no card:
 [get a key](https://suprsonic.ai/get-api-key?utm_source=go&utm_medium=readme). `youtube.Client{Key: "omk_..."}` takes it from anywhere
 else.
+
+## What works on a server
+
+On 25 December 2026 we asked for eight public YouTube videos from eight of GitHub's cloud machines, with the lines of each package's
+README. [The runs are public](https://github.com/founden-bot/suprsonic-go/actions/workflows/measure.yml):
+
+| Package | Videos that arrived, of 64 | What it said otherwise |
+|---|---|---|
+| `github.com/kkdai/youtube/v2` v2.10.8 | 8, the same one on each machine | requires a sign-in to confirm you're not a bot, or rate limited the requests |
+| `suprsonic.ai/go/youtube` | 64 | |
+
+On a home connection YouTube is less strict, and kkdai/youtube is free: use it where it gets your videos. The two work together (below).
 
 ## What is the same
 
