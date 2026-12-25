@@ -169,7 +169,7 @@ func TestALongVideoIsWaitedForAndADroppedConnectionTakenUp(t *testing.T) {
 	if got, _ := os.ReadFile(path); !bytes.Equal(got, film) {
 		t.Fatal(len(got))
 	}
-	ctx, stop := context.WithTimeout(context.Background(), time.Nanosecond)
+	ctx, stop := context.WithDeadline(context.Background(), time.Now().Add(-time.Second))
 	defer stop()
 	if _, err = c.Get(ctx, zoo, Options{}); !errors.Is(err, context.DeadlineExceeded) {
 		t.Fatal(err)
