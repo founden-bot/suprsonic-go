@@ -1,0 +1,27 @@
+# What kkdai/youtube and this package bring home on eight cloud machines, each with an address of its own.
+name: The Go libraries, measured
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache: false
+      - run: go run .
+        working-directory: measure
+        env:
+          SUPRSONIC_API_KEY: ${{ secrets.SUPRSONIC_API_KEY }}
