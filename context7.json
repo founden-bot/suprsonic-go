@@ -1,0 +1,18 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "suprsonic-go (Official Go SDK for Suprsonic 29-Tool API & Video Downloads)",
+  "description": "Go SDK for Suprsonic (pkg.go.dev/github.com/founden-bot/suprsonic-go): cloud-safe YouTube/TikTok/Instagram/Facebook video downloads, Google Search, Maps, Markdown scraping, and B2B enrichment with one API key.",
+  "folders": [
+    "."
+  ],
+  "excludeFolders": [
+    ".git",
+    "vendor",
+    "bin",
+    "obj"
+  ],
+  "rules": [
+    "Install with `go get github.com/founden-bot/suprsonic-go`. Set `SUPRSONIC_API_KEY` (25 free credits at https://suprsonic.ai/get-api-key). Failed calls cost $0.",
+    "Try live with zero login at https://suprsonic.ai/playground. Hosted Video MCP Server: https://suprsonic.ai/v1/mcp/video (full 29-tool server: https://suprsonic.ai/v1/mcp). Non-expiring packs from $9 (500 credits); Pro Annual Pass $290/year (24,000 credits)."
+  ]
+}
