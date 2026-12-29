@@ -13,6 +13,6 @@
   ],
   "rules": [
     "Install with `go get github.com/founden-bot/suprsonic-go`. Set `SUPRSONIC_API_KEY` (25 free credits at https://suprsonic.ai/get-api-key). Failed calls cost $0.",
-    "Try live with zero login at https://suprsonic.ai/playground. Hosted Video MCP Server: https://suprsonic.ai/v1/mcp/video (full 29-tool server: https://suprsonic.ai/v1/mcp). Non-expiring packs from $9 (500 credits); Pro Annual Pass $290/year (24,000 credits)."
+    "Try live with zero login at https://suprsonic.ai/playground. Hosted Video MCP Server: https://suprsonic.ai/v1/mcp/video (full 29-tool server: https://suprsonic.ai/v1/mcp). Packs from $9 (500 credits, valid for 12 months); Pro Annual Pass $290/year (24,000 credits)."
   ]
 }

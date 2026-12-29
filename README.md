@@ -143,7 +143,7 @@ What YouTube still gives this way is mostly 360p.
 | The same file again within an hour | nothing |
 | A video that does not arrive, or that your machine got by itself | nothing |
 
-500 credits are $9 once, and do not expire: about 166 videos. Monthly plans bring a video to about $0.03
+500 credits are $9 once, valid for 12 months: about 166 videos. Monthly plans bring a video to about $0.03
 ([prices](https://suprsonic.ai/plans?utm_source=go&utm_medium=readme)). `File.Credits` says what a file cost.
 
 ## When something goes wrong

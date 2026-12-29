@@ -114,7 +114,7 @@ func (c *Client) Post(ctx context.Context, path string, body map[string]any) (ma
 	req.Header.Set("Authorization", "Bearer "+key)
 	req.Header.Set("Accept", "application/json")
 	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("User-Agent", "suprsonic-go/0.2.0")
+	req.Header.Set("User-Agent", "suprsonic-go/0.2.1")
 
 	resp, err := c.httpClient().Do(req)
 	if err != nil {
@@ -136,17 +136,19 @@ func (c *Client) Post(ctx context.Context, path string, body map[string]any) (ma
 	}
 
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		msg := extractMessage(payload, string(raw))
+		refusal := refusalIn(payload)
+		msg := extractMessage(refusal, "")
+		if msg == "" {
+			msg = extractMessage(payload, string(raw))
+		}
 		if resp.StatusCode == http.StatusPaymentRequired {
-			packURL := StarterPackURL
-			if u, ok := payload["pack_pay_link"].(string); ok && u != "" {
-				packURL = u
-			} else if d, ok := payload["detail"].(map[string]any); ok {
-				if u, ok := d["pack_pay_link"].(string); ok && u != "" {
-					packURL = u
-				}
+			link, _ := refusal["payment_url"].(string)
+			if link == "" {
+				link = StarterPackURL
 			}
-			msg = fmt.Sprintf("%s | Add 500 non-expiring credits ($9): %s", msg, packURL)
+			if !strings.Contains(msg, link) {
+				msg = fmt.Sprintf("%s Add 500 prepaid credits ($9): %s", msg, link)
+			}
 		}
 		return nil, &APIError{
 			StatusCode: resp.StatusCode,
@@ -157,16 +159,23 @@ func (c *Client) Post(ctx context.Context, path string, body map[string]any) (ma
 	return payload, nil
 }
 
+// refusalIn is the API's refusal, wherever its answer carries it. Its message says what to do next and holds the link.
+func refusalIn(payload map[string]any) map[string]any {
+	for _, k := range []string{"error", "detail"} {
+		if part, ok := payload[k].(map[string]any); ok {
+			return part
+		}
+	}
+	return nil
+}
+
 func extractMessage(payload map[string]any, fallback string) string {
-	for _, k := range []string{"detail", "error", "message"} {
+	for _, k := range []string{"message", "detail", "error", "title"} {
 		if s, ok := payload[k].(string); ok && s != "" {
 			return s
 		}
 	}
-	if fallback != "" {
-		return fallback
-	}
-	return "request failed"
+	return fallback
 }
 
 func cleanDomain(raw string) string {

@@ -63,3 +63,23 @@ func TestPaymentRequiredIncludesOutOfCreditsLink(t *testing.T) {
 		t.Fatalf("expected out_of_credits pack URL in error, got %q", apiErr.Error())
 	}
 }
+
+// The API's answer to a key without credits, as it stood on 29 December 2026 (the signed part of the link replaced).
+func TestPaymentRequiredSaysWhatTheAPISays(t *testing.T) {
+	const pay = "https://suprsonic.ai/api/subscription/pack-pay/SIGNED"
+	const said = "This call needs 1 credit. Keep going now: $9 buys 500 credits once, at " + pay + "."
+	refusal := `{"status":402,"detail":"This call needs 1 credit.","payment_url":"` + pay + `","message":"` + said + `"}`
+	for _, answer := range []string{`{"success":false,"error":` + refusal + `}`, `{"detail":` + refusal + `}`} {
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.WriteHeader(http.StatusPaymentRequired)
+			_, _ = w.Write([]byte(answer))
+		}))
+		c := &Client{APIKey: "omk_test", BaseURL: srv.URL, HTTPClient: srv.Client()}
+		_, err := c.VerifyEmail(context.Background(), "hello@stripe.com")
+		srv.Close()
+		var apiErr *APIError
+		if !errors.As(err, &apiErr) || apiErr.Message != said {
+			t.Fatalf("expected the API's own words, got %v", err)
+		}
+	}
+}
